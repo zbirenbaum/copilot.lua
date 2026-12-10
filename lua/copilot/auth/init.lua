@@ -32,9 +32,10 @@ function M.setup(client)
       " ...waiting, it might take a while and ",
       " this popup will auto close once done... ",
     }
-    local height, width = #lines, math.max(unpack(vim.tbl_map(function(line)
-      return #line
-    end, lines)))
+    local height, width = #lines, 0
+    for _, line in ipairs(lines) do
+      width = math.max(width, #line)
+    end
 
     local bufnr = vim.api.nvim_create_buf(false, true)
     vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)

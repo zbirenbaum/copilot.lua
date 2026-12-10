@@ -1,4 +1,5 @@
 local logger = require("copilot.logger")
+local uri = require("copilot.uri")
 local M = {}
 
 M.messages = {}
@@ -109,7 +110,7 @@ M.completion_responses = {
 
 ---@param text_document lsp.VersionedTextDocumentIdentifier
 local function get_lsp_responses(text_document)
-  local filename = vim.fs.basename(vim.uri_to_fname(text_document.uri))
+  local filename = vim.fs.basename(uri.to_fname(text_document.uri))
   logger.trace("get_lsp_responses: " .. filename)
 
   return M.completion_responses[filename]

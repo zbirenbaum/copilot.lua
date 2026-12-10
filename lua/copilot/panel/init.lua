@@ -3,6 +3,7 @@ local c = require("copilot.client")
 local config = require("copilot.config")
 local hl_group = require("copilot.highlight").group
 local util = require("copilot.util")
+local uri = require("copilot.uri")
 local logger = require("copilot.logger")
 local utils = require("copilot.panel.utils")
 local keymaps = require("copilot.keymaps")
@@ -57,9 +58,10 @@ local panel = {
 local function get_display_lines(text)
   local lines = vim.split(text, "\n", { plain = true, trimempty = true })
 
-  local extra_indent = math.min(unpack(vim.tbl_map(function(line)
-    return #(string.match(line, "^%s*") or "")
-  end, lines)))
+  local extra_indent = math.huge
+  for _, line in ipairs(lines) do
+    extra_indent = math.min(extra_indent, #(string.match(line, "^%s*") or ""))
+  end
 
   if extra_indent > 0 then
     for i, line in ipairs(lines) do
@@ -205,7 +207,7 @@ function panel:accept()
   end
 
   local doc_uri = utils.panel_uri_to_doc_uri(self.panel_uri)
-  local bufnr = vim.uri_to_bufnr(doc_uri)
+  local bufnr = uri.to_buf(doc_uri)
   local winid = vim.fn.bufwinid(bufnr)
 
   if not vim.api.nvim_buf_is_loaded(bufnr) or winid == -1 then
@@ -341,7 +343,7 @@ function panel:ensure_winid()
   if self.auto_refresh then
     vim.api.nvim_create_autocmd({ "TextChangedI", "TextChangedP" }, {
       group = self.augroup,
-      buffer = vim.uri_to_bufnr(utils.panel_uri_to_doc_uri(self.panel_uri)),
+      buffer = uri.to_buf(utils.panel_uri_to_doc_uri(self.panel_uri)),
       callback = function()
         self.state.auto_refreshing = true
         self:refresh()
@@ -513,7 +515,7 @@ function M.is_open()
 end
 
 function M.refresh()
-  vim.api.nvim_buf_call(vim.uri_to_bufnr(utils.panel_uri_to_doc_uri(panel.panel_uri)), function()
+  vim.api.nvim_buf_call(uri.to_buf(utils.panel_uri_to_doc_uri(panel.panel_uri)), function()
     panel:refresh()
   end)
 end

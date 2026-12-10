@@ -1,10 +1,11 @@
+local uri = require("copilot.uri")
 local M = {}
 
 local panel_uri_prefix = "copilot://"
 
 ---@return string panelUri
 function M.panel_uri_from_doc_uri(doc_uri)
-  local fname = vim.uri_to_fname(doc_uri)
+  local fname = uri.to_fname(doc_uri)
 
   if vim.fn.has("win32") > 0 then
     fname = "/" .. fname

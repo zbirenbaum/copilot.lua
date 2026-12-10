@@ -776,7 +776,10 @@ function M.resolve_target(server_type, uname, musl)
   if server_type == "nodejs" then
     return "js"
   end
-  uname = uname or vim.loop.os_uname()
+  uname = uname or vim.uv.os_uname()
+  if not uname then
+    return nil, 'could not detect native target; use server.type = "nodejs"'
+  end
   if uname.sysname == "Linux" and musl == nil then
     musl = detect_libc()
   end

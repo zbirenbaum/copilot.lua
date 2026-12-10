@@ -2,6 +2,7 @@ local logger = require("copilot.logger")
 local api = require("copilot.api")
 local config = require("copilot.config")
 local c = require("copilot.client")
+local uri = require("copilot.uri")
 local M = {}
 
 function M.add_workspace_folder(folder_path)
@@ -19,7 +20,7 @@ function M.add_workspace_folder(folder_path)
 
   --- @type workspace_folder
   local workspace_folder = {
-    uri = vim.uri_from_fname(folder_path),
+    uri = uri.from_fname(folder_path),
     name = folder_path,
   }
 

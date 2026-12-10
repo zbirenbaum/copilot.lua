@@ -1,6 +1,7 @@
 local api = require("copilot.api")
 local config = require("copilot.config")
 local util = require("copilot.util")
+local uri = require("copilot.uri")
 local logger = require("copilot.logger")
 local lsp = require("copilot.lsp")
 local utils = require("copilot.client.utils")
@@ -33,7 +34,7 @@ function M.prepare_client_config(overrides, client)
   local workspace_folders = {
     --- @type workspace_folder
     {
-      uri = vim.uri_from_fname(root_dir),
+      uri = uri.from_fname(root_dir),
       -- important to keep root_dir as-is for the name as lsp.lua uses this to check the workspace has not changed
       name = root_dir,
     },
@@ -47,7 +48,7 @@ function M.prepare_client_config(overrides, client)
         workspace_folders,
         --- @type workspace_folder
         {
-          uri = vim.uri_from_fname(config_workspace_folder),
+          uri = uri.from_fname(config_workspace_folder),
           name = config_workspace_folder,
         }
       )
