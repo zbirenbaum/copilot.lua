@@ -4,41 +4,41 @@
 ---@field entrypoint string
 
 return {
-  version = "1.579.0",
+  version = "1.580.1",
   assets = {
     ["darwin-arm64"] = {
-      filename = "copilot-language-server-darwin-arm64-1.579.0.zip",
-      sha256 = "f7d9935ff3e6f22ae8d0856860eb205750efe150df6606459e395804c64f82fe",
+      filename = "copilot-language-server-darwin-arm64-1.580.1.zip",
+      sha256 = "ca41b04459b78bfac7834bf3b44253b070eefaa6ce71ba5a3ef52fc3d63e239d",
       entrypoint = "copilot-language-server",
     },
     ["darwin-x64"] = {
-      filename = "copilot-language-server-darwin-x64-1.579.0.zip",
-      sha256 = "8d9cb453d92d369753d55704cff098c8aea945947117edf1f860f55507931585",
+      filename = "copilot-language-server-darwin-x64-1.580.1.zip",
+      sha256 = "522774e685035c2c719ccb8c9fea8d4bda84dacbbf5f725155d15edea30e4f93",
       entrypoint = "copilot-language-server",
     },
     js = {
-      filename = "copilot-language-server-js-1.579.0.zip",
-      sha256 = "c4d094dddaf19e7943ba0441b222802c6e1ce4c32d5ee16bd73d989fd0e876c1",
+      filename = "copilot-language-server-js-1.580.1.zip",
+      sha256 = "08af5e577c570db33a0ec11eb0ac960ee5e01f3c93acd3c617fcc08fdcd1d673",
       entrypoint = "language-server.js",
     },
     ["linux-arm64"] = {
-      filename = "copilot-language-server-linux-arm64-1.579.0.zip",
-      sha256 = "f5643476f39cdb355cc4ab1d9a057fde058ddbd7f478358c1ccc0caa2c52ddf1",
+      filename = "copilot-language-server-linux-arm64-1.580.1.zip",
+      sha256 = "100d33de378ed3872b90b896c6f5c809c8e26f59aebf43579f883e3db55b6a6f",
       entrypoint = "copilot-language-server",
     },
     ["linux-x64"] = {
-      filename = "copilot-language-server-linux-x64-1.579.0.zip",
-      sha256 = "cb5d6588252daf545c1fc9d3b203a6335d488e4c5ee19498ef5c2083ef92d8d4",
+      filename = "copilot-language-server-linux-x64-1.580.1.zip",
+      sha256 = "8855a1e1492370dac4ee014c0a1b5b9ccbdb4c79d722e930a972211f72e9b878",
       entrypoint = "copilot-language-server",
     },
     ["win32-arm64"] = {
-      filename = "copilot-language-server-win32-arm64-1.579.0.zip",
-      sha256 = "b532b13318c213cd21ffcbce79c9015198f72db224b9f7a66d6a84ece5c4d5cd",
+      filename = "copilot-language-server-win32-arm64-1.580.1.zip",
+      sha256 = "23f44886eeeb1c05c4db583dd93abb56fdf5bc3568ad020ae2af226e927b787b",
       entrypoint = "copilot-language-server.exe",
     },
     ["win32-x64"] = {
-      filename = "copilot-language-server-win32-x64-1.579.0.zip",
-      sha256 = "a93fa5e9824d1b5ab954f82702be5f5b6d171c37e51eeea3904bd0da421da17e",
+      filename = "copilot-language-server-win32-x64-1.580.1.zip",
+      sha256 = "a815560baf5c56c282218018c0134a68937640613a2bf52730ea6d6d1f763a8a",
       entrypoint = "copilot-language-server.exe",
     },
   },
